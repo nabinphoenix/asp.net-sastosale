@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SastoSale Nepal - ReadMe & Setup Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --white: #ffffff;
+            --bg: #FFFFFF;
+            --soft-gray: #F9FAFB;
+            --accent: #5A31F4;
+            --border-color: #e5e7eb;
+            --text-color: #1f2937;
+            --text-muted: #666666;
+            --font-main: 'Jost', sans-serif;
+            --success-bg: #e6fced;
+            --success-text: #0d6b38;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--bg);
+            line-height: 1.6;
+            margin: 60px auto;
+            max-width: 900px;
+            padding: 0 30px;
+            font-size: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-top: 30px;
+        }
+
+        p,
+        li {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .success {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 4px solid var(--success-text);
+            margin: 30px 0;
+            font-weight: 500;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 30px 0;
+            background: var(--white);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--soft-gray);
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .code-block {
+            background-color: var(--soft-gray);
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            font-family: monospace;
+            color: var(--primary);
+            font-size: 14px;
+            border-radius: 0 4px 4px 0;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        ul,
+        ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SastoSale Project ReadMe</h1>
+
+    <div class="success">
+        <strong>Information for Graders:</strong> This project has been organized and configured to run "out of the box"
+        with zero extra database configuration required.
+    </div>
+
+    <h2>1. Login Credentials</h2>
+    <p>To access the administrative dashboard and test the restricted <code>/Admin</code> section of the application,
+        please use the following credentials:</p>
+
+    <table>
+        <tr>
+            <th>Role</th>
+            <th>Email / Username</th>
+            <th>Password</th>
+            <th>Access Areas</th>
+        </tr>
+        <tr>
+            <td><strong>Administrator</strong></td>
+            <td>admin@sastosale.com</td>
+            <td>admin123</td>
+            <td>Full Admin Dashboard, Product Management, Categories, Users</td>
+        </tr>
+        <tr>
+            <td><strong>Customer</strong> (Test)</td>
+            <td>Create a new account via Registration, or use an existing one in DB.</td>
+            <td>-</td>
+            <td>Add to Cart, Checkout, Wishlist, Feedback</td>
+        </tr>
+    </table>
+
+    <h2>2. Setup & Configuration Summary</h2>
+    <p>The website is built using ASP.NET Web Forms following incremental development practices. Here is a summary of
+        the configuration required to run the project:</p>
+
+    <h3>Database Connection (Zero Setup)</h3>
+    <p>The application uses an attached database file strategy perfectly suited for local testing. The database file
+        (<code>SastoSaleDB.mdf</code>) is securely located within the <code>App_Data</code> directory of the root
+        project folder.</p>
+
+    <p>The connection string is pre-configured in <code>Web.config</code> using the <code>|DataDirectory|</code> macro,
+        meaning <strong>you do not need to attach it to a local SQL server manually</strong>.</p>
+
+    <div class="code-block">
+        &lt;add name="SastoSaleDB" connectionString="Data
+        Source=.\SQLEXPRESS;AttachDbFilename=|DataDirectory|\SastoSaleDB.mdf;Integrated Security=True;User
+        Instance=False" providerName="System.Data.SqlClient"/&gt;
+    </div>
+
+    <h3>Running the Project</h3>
+    <ol>
+        <li>Open the <code>SastoSaleNepal.sln</code> solution file in Visual Studio.</li>
+        <li>Ensure your local IIS Express server is set as the startup target.</li>
+        <li>Press <code>F5</code> or click "Start Debugging" to run the web application.</li>
+        <li>The default document is set to <code>Guest/Home.aspx</code> - it should open automatically in your browser.
+        </li>
+    </ol>
+
+    <h2>3. Assignment Criteria Fulfilled</h2>
+    <ul>
+        <li><strong>Responsive design</strong> viewable on Chrome, Edge, and mobile resolutions.</li>
+        <li><strong>Server-side SQL database</strong> used to store, read, and write information natively.</li>
+        <li>Contains an <strong>.ascx Web User Control</strong> located in the <code>UserControls</code> folder
+            (Newsletter subscription box).</li>
+        <li>Secured via <strong>ASP.NET Forms Authentication</strong> (Authorization rules defined in
+            <code>Web.config</code>).</li>
+        <li>Makes use of <strong>Advanced Data Controls</strong> like <code>Repeater</code> to dynamically bind database
+            catalog items without rigid layouts.</li>
+    </ul>
+
+</body>
+
+</html>

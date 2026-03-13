@@ -1,0 +1,22 @@
+# Visual Studio Essentials
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Packages
+packages/
+*.nupkg
+
+# Build logs
+*.log
+*.txt
+
+# Ignore specific logs from this project
+build.log
+build_output.log
+builderror.txt
+buildlog.txt
+msbuild.log
